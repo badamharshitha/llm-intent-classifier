@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Persona Router</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --code-badge: #eab308;
+            --data-badge: #22c55e;
+            --writing-badge: #a855f7;
+            --career-badge: #f97316;
+            --unclear-badge: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #ec4899);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .chat-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: var(--accent);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 20px 20px 0 20px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 20px;
+            border-radius: 20px 20px 20px 0;
+        }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-code { background: rgba(234, 179, 8, 0.15); color: var(--code-badge); }
+        .badge-data { background: rgba(34, 197, 94, 0.15); color: var(--data-badge); }
+        .badge-writing { background: rgba(168, 85, 247, 0.15); color: var(--writing-badge); }
+        .badge-career { background: rgba(249, 115, 22, 0.15); color: var(--career-badge); }
+        .badge-unclear { background: rgba(100, 116, 139, 0.15); color: var(--unclear-badge); }
+
+        .confidence {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .input-area {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+
+        input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .loading {
+            align-self: flex-start;
+            padding: 15px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .dot-pulse {
+            display: inline-block;
+            position: relative;
+            width: 4px;
+            height: 4px;
+            border-radius: 2px;
+            background-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 9999px 0 0 -5px;
+            animation: dotPulse 1.5s infinite linear;
+            animation-delay: .25s;
+            left: -9999px;
+            transform: translateX(10px);
+        }
+
+        @keyframes dotPulse {
+            0% { box-shadow: 9999px 0 0 -5px; }
+            30% { box-shadow: 9999px 0 0 2px; }
+            60%, 100% { box-shadow: 9999px 0 0 -5px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">✨</div>
+            <div>
+                <h1>Intent Router AI</h1>
+                <div class="subtitle">Multi-Persona AI Routing Engine</div>
+            </div>
+        </header>
+
+        <div class="chat-area" id="chatArea">
+            <div class="message bot-message">
+                <div class="meta-info">
+                    <span class="badge badge-unclear">SYSTEM</span>
+                </div>
+                <div>Hello! I'm an intelligent AI Router. I'll detect your intent and route your request to a built-in expert persona (Code, Data, Writing, Career). <br><br>Tip: Use '@code', '@data', '@writing', or '@career' anywhere to manually route!</div>
+            </div>
+        </div>
+        
+        <div class="loading" id="loadingIndicator">
+            <span style="margin-right: 15px;">Routing to expert persona</span>
+            <div class="dot-pulse"></div>
+        </div>
+
+        <div class="input-area">
+            <form id="chatForm" class="input-wrapper">
+                <input type="text" id="userInput" placeholder="Ask about python, resumes, data analytics..." autocomplete="off" required>
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const chatArea = document.getElementById('chatArea');
+        const chatForm = document.getElementById('chatForm');
+        const userInput = document.getElementById('userInput');
+        const loading = document.getElementById('loadingIndicator');
+
+        function appendUserMessage(text) {
+            const el = document.createElement('div');
+            el.className = 'message user-message';
+            el.innerText = text;
+            chatArea.appendChild(el);
+            scrollToBottom();
+        }
+
+        function appendBotMessage(intent, confidence, response) {
+            const el = document.createElement('div');
+            el.className = 'message bot-message';
+            
+            const badgeClass = `badge badge-${intent}`;
+            const confPct = Math.round(confidence * 100);
+            
+            el.innerHTML = `
+                <div class="meta-info">
+                    <span class="badge ${badgeClass}">${intent} Persona</span>
+                    <span class="confidence">Confidence: ${confPct}%</span>
+                </div>
+                <div style="white-space: pre-wrap; font-family: ${intent === 'code' ? 'monospace' : 'inherit'};">${response.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+            `;
+            
+            chatArea.appendChild(el);
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            appendUserMessage(text);
+            userInput.value = '';
+            loading.style.display = 'flex';
+            scrollToBottom();
+
+            try {
+                const res = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                
+                const data = await res.json();
+                loading.style.display = 'none';
+                appendBotMessage(data.intent, data.confidence, data.response);
+            } catch (err) {
+                loading.style.display = 'none';
+                appendBotMessage('unclear', 0, 'Server connection error. Is the server running?');
+            }
+        });
+    </script>
+</body>
+</html>

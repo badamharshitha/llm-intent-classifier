@@ -1,0 +1,31 @@
+{"intent":"code","confidence":0.95,"user_message":"how do i sort a list of objects in python?","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"code","confidence":0.95,"user_message":"explain this sql query for me","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"writing","confidence":0.85,"user_message":"This paragraph sounds awkward, can you help me fix it?","final_response":"I notice some passive voice."}
+{"intent":"career","confidence":0.88,"user_message":"I'm preparing for a job interview, any tips?","final_response":"What are your long term goals?"}
+{"intent":"data","confidence":0.9,"user_message":"what's the average of these numbers: 12, 45, 23, 67, 34","final_response":"The average is 36.2."}
+{"intent":"writing","confidence":0.85,"user_message":"Help me make this better.","final_response":"I notice some passive voice."}
+{"intent":"code","confidence":0.95,"user_message":"I need to write a function that takes a user id and returns their profile, but also i need help with my resume.","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"unclear","confidence":0.6,"user_message":"hey","final_response":"I'm not quite sure how to help with that. Are you asking for help with coding, data analysis, writing, or career advice? Please clarify."}
+{"intent":"unclear","confidence":0.6,"user_message":"Can you write me a poem about clouds?","final_response":"I'm not quite sure how to help with that. Are you asking for help with coding, data analysis, writing, or career advice? Please clarify."}
+{"intent":"writing","confidence":0.85,"user_message":"Rewrite this sentence to be more professional.","final_response":"I notice some passive voice."}
+{"intent":"career","confidence":0.88,"user_message":"I'm not sure what to do with my career.","final_response":"What are your long term goals?"}
+{"intent":"data","confidence":0.9,"user_message":"what is a pivot table","final_response":"The average is 36.2."}
+{"intent":"code","confidence":0.95,"user_message":"fxi thsi bug pls: for i in range(10) print(i)","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"career","confidence":0.88,"user_message":"How do I structure a cover letter?","final_response":"What are your long term goals?"}
+{"intent":"writing","confidence":0.85,"user_message":"My boss says my writing is too verbose.","final_response":"I notice some passive voice."}
+{"intent":"code","confidence":0.95,"user_message":"how do i sort a list of objects in python?","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"code","confidence":0.95,"user_message":"explain this sql query for me","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"writing","confidence":0.85,"user_message":"This paragraph sounds awkward, can you help me fix it?","final_response":"I notice some passive voice."}
+{"intent":"career","confidence":0.88,"user_message":"I'm preparing for a job interview, any tips?","final_response":"What are your long term goals?"}
+{"intent":"data","confidence":0.9,"user_message":"what's the average of these numbers: 12, 45, 23, 67, 34","final_response":"The average is 36.2."}
+{"intent":"writing","confidence":0.85,"user_message":"Help me make this better.","final_response":"I notice some passive voice."}
+{"intent":"code","confidence":0.95,"user_message":"I need to write a function that takes a user id and returns their profile, but also i need help with my resume.","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"unclear","confidence":0.6,"user_message":"hey","final_response":"I'm not quite sure how to help with that. Are you asking for help with coding, data analysis, writing, or career advice? Please clarify."}
+{"intent":"unclear","confidence":0.6,"user_message":"Can you write me a poem about clouds?","final_response":"I'm not quite sure how to help with that. Are you asking for help with coding, data analysis, writing, or career advice? Please clarify."}
+{"intent":"writing","confidence":0.85,"user_message":"Rewrite this sentence to be more professional.","final_response":"I notice some passive voice."}
+{"intent":"career","confidence":0.88,"user_message":"I'm not sure what to do with my career.","final_response":"What are your long term goals?"}
+{"intent":"data","confidence":0.9,"user_message":"what is a pivot table","final_response":"The average is 36.2."}
+{"intent":"code","confidence":0.95,"user_message":"fxi thsi bug pls: for i in range(10) print(i)","final_response":"```python\n# Assumed code fix\n```"}
+{"intent":"career","confidence":0.88,"user_message":"How do I structure a cover letter?","final_response":"What are your long term goals?"}
+{"intent":"writing","confidence":0.85,"user_message":"My boss says my writing is too verbose.","final_response":"I notice some passive voice."}
+{"intent":"data","confidence":1,"user_message":"@data Here is my dataset.","final_response":"The average is 36.2."}
